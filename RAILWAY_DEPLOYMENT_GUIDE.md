@@ -1,6 +1,6 @@
 # Railway Backend Deployment Guide
 
-This guide will help you deploy the AgriPulse backend API to Railway successfully.
+This guide will help you deploy the AgriNexus Africa backend API to Railway successfully.
 
 ## Prerequisites
 

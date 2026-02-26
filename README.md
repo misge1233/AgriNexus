@@ -1,6 +1,6 @@
-# AgriPulse Backend API
+# AgriNexus Africa
 
-A comprehensive agriculture advisory API built with Node.js, Express, and PostgreSQL, deployed on Railway.
+A comprehensive agriculture advisory platform. Backend API built with Node.js, Express, and PostgreSQL, deployed on Railway.
 
 ## 🚀 Quick Deploy to Railway
 
