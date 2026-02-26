@@ -1,0 +1,756 @@
+/* Soil Analysis - Modern Mobile-First Design */
+
+.soil-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header Section */
+.soil-header-section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(20px);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.soil-header-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="soil" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="60" cy="40" r="1.5" fill="white" opacity="0.1"/><circle cx="80" cy="70" r="2.5" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="20" r="1.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23soil)"/></svg>');
+    opacity: 0.3;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: headerFloat 3s ease-in-out infinite;
+}
+
+@keyframes headerFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.soil-header-section h1 {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.soil-header-section p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 300;
+}
+
+/* Search Section */
+.soil-search-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    margin: 0 1rem;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transform: translateY(-20px);
+    position: relative;
+    z-index: 2;
+}
+
+.search-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.location-input-wrapper {
+    flex: 1;
+}
+
+.location-input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid rgba(139, 69, 19, 0.3);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    outline: none;
+}
+
+.location-input:focus {
+    border-color: #8B4513;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+    transform: translateY(-2px);
+}
+
+.search-controls {
+    display: flex;
+    align-items: center;
+}
+
+.search-button {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    border: none;
+    border-radius: 15px;
+    padding: 15px 25px;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 160px;
+    justify-content: center;
+}
+
+.search-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.3);
+}
+
+.search-button:disabled {
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+.button-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.button-icon {
+    font-size: 18px;
+}
+
+/* Popular Locations */
+.popular-locations {
+    margin-top: 2rem;
+}
+
+.popular-locations h4 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+}
+
+.location-button {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid rgba(139, 69, 19, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.location-button:hover {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.3);
+}
+
+.location-icon {
+    font-size: 1.5rem;
+}
+
+.location-name {
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Error Container */
+.error-container {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    margin: 1rem;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+}
+
+.error-icon {
+    font-size: 2rem;
+    animation: errorPulse 2s ease-in-out infinite;
+}
+
+@keyframes errorPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.error-content h4 {
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+}
+
+.error-content p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Results Section */
+.soil-results {
+    padding: 2rem 1rem;
+}
+
+/* Overview Section */
+.overview-section {
+    margin-bottom: 2rem;
+}
+
+.overview-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.overview-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.soil-icon {
+    font-size: 3rem;
+    animation: soilPulse 2s ease-in-out infinite;
+}
+
+@keyframes soilPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.overview-info {
+    flex: 1;
+}
+
+.soil-type-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.location-info {
+    font-size: 1rem;
+    color: #666;
+}
+
+.coordinates-info {
+    font-family: monospace;
+    color: #888;
+    font-size: 0.9rem;
+    background: rgba(139, 69, 19, 0.1);
+    padding: 0.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Properties Section */
+.properties-section {
+    margin-bottom: 2rem;
+}
+
+.section-header {
+    margin-bottom: 1.5rem;
+}
+
+.section-header h3 {
+    color: white;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+}
+
+.section-header p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.property-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.property-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.property-icon {
+    font-size: 1.2rem;
+}
+
+.property-label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.property-value {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* Fertility Section */
+.fertility-section {
+    margin-bottom: 2rem;
+}
+
+.fertility-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.fertility-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.fertility-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.fertility-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.fertility-icon {
+    font-size: 1.5rem;
+}
+
+.fertility-label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.fertility-value {
+    margin-bottom: 1rem;
+}
+
+.fertility-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.fertility-progress {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Suitability Section */
+.suitability-section {
+    margin-bottom: 2rem;
+}
+
+.suitability-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.crop-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.crop-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.crop-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.crop-icon {
+    font-size: 1.5rem;
+}
+
+.crop-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.crop-suitability {
+    margin-bottom: 0.75rem;
+}
+
+.crop-reason {
+    color: #666;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Recommendations Section */
+.recommendations-section {
+    margin-bottom: 2rem;
+}
+
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.recommendation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.recommendation-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.recommendation-icon {
+    font-size: 1.5rem;
+    animation: recommendationGlow 2s ease-in-out infinite alternate;
+    flex-shrink: 0;
+}
+
+@keyframes recommendationGlow {
+    from { text-shadow: 0 0 5px rgba(255, 193, 7, 0.5); }
+    to { text-shadow: 0 0 10px rgba(255, 193, 7, 0.8); }
+}
+
+.recommendation-text {
+    color: #333;
+    line-height: 1.5;
+    flex: 1;
+}
+
+/* Loading State */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    color: white;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+.loading-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: white;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .soil-header-section {
+        padding: 2rem 1rem 1.5rem;
+    }
+    
+    .soil-header-section h1 {
+        font-size: 2rem;
+    }
+    
+    .soil-search-section {
+        margin: 0 0.5rem;
+        padding: 1.5rem;
+        transform: translateY(-10px);
+    }
+    
+    .search-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .search-button {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .locations-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .location-button {
+        padding: 0.75rem;
+    }
+    
+    .properties-grid,
+    .fertility-grid,
+    .suitability-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .property-card,
+    .fertility-card,
+    .crop-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .soil-results {
+        padding: 1rem 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .soil-header-section {
+        padding: 1.5rem 0.5rem 1rem;
+    }
+    
+    .soil-header-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .header-icon {
+        font-size: 3rem;
+    }
+    
+    .soil-search-section {
+        margin: 0 0.25rem;
+        padding: 1rem;
+        border-radius: 15px;
+    }
+    
+    .location-input {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
+    .search-button {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .locations-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .location-button {
+        padding: 0.5rem;
+    }
+    
+    .location-name {
+        font-size: 0.8rem;
+    }
+    
+    .property-card,
+    .fertility-card,
+    .crop-card {
+        padding: 1rem;
+    }
+    
+    .recommendation-item {
+        padding: 1rem;
+    }
+    
+    .recommendation-text {
+        font-size: 0.9rem;
+    }
+    
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+    
+    .empty-icon {
+        font-size: 3rem;
+    }
+    
+    .empty-state h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .soil-container {
+        background: linear-gradient(135deg, #2d1810 0%, #3d2415 100%);
+    }
+    
+    .soil-search-section,
+    .overview-card,
+    .property-card,
+    .fertility-card,
+    .crop-card,
+    .recommendation-item {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+    
+    .location-input {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .location-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .location-button {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .soil-type-name {
+        background: linear-gradient(45deg, #4ade80, #22c55e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .section-header h3 {
+        color: white;
+    }
+    
+    .property-label,
+    .fertility-label,
+    .crop-name,
+    .recommendation-text {
+        color: white;
+    }
+    
+    .property-value,
+    .location-info,
+    .crop-reason {
+        color: rgba(255, 255, 255, 0.8);
+    }
+} 

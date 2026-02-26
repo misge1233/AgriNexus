@@ -1,0 +1,752 @@
+/* Crop Health Analyzer - Modern Mobile-First Design */
+
+.crop-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header Section */
+.crop-header-section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(20px);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.crop-header-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="leaves" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M20,30 Q30,20 40,30 Q50,40 40,50 Q30,60 20,50 Q10,40 20,30" fill="white" opacity="0.1"/><path d="M60,40 Q70,30 80,40 Q90,50 80,60 Q70,70 60,60 Q50,50 60,40" fill="white" opacity="0.1"/><path d="M40,70 Q50,60 60,70 Q70,80 60,90 Q50,100 40,90 Q30,80 40,70" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23leaves)"/></svg>');
+    opacity: 0.3;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: headerFloat 3s ease-in-out infinite;
+}
+
+@keyframes headerFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.crop-header-section h1 {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.crop-header-section p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 300;
+}
+
+/* Upload Section */
+.crop-upload-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    margin: 0 1rem;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transform: translateY(-20px);
+    position: relative;
+    z-index: 2;
+}
+
+.upload-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Upload Area */
+.upload-area {
+    border: 3px dashed rgba(76, 175, 80, 0.4);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(76, 175, 80, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-area:hover {
+    border-color: rgba(76, 175, 80, 0.6);
+    background: rgba(76, 175, 80, 0.1);
+    transform: translateY(-2px);
+}
+
+.upload-area.drag-active {
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.15);
+    transform: scale(1.02);
+}
+
+.upload-area.has-image {
+    padding: 1rem;
+    border-style: solid;
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.file-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Upload Content */
+.upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.upload-icon {
+    font-size: 4rem;
+    animation: uploadPulse 2s ease-in-out infinite;
+}
+
+@keyframes uploadPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.upload-content h3 {
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.upload-content p {
+    color: #666;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.upload-hint {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 1rem;
+}
+
+.upload-hint span {
+    font-size: 0.85rem;
+    color: #888;
+    background: rgba(76, 175, 80, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+/* Image Preview */
+.image-preview-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.preview-image:hover {
+    transform: scale(1.02);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-preview-container:hover .image-overlay {
+    opacity: 1;
+}
+
+.change-image-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.change-image-btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.analyze-button {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    border: none;
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+}
+
+.analyze-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(76, 175, 80, 0.4);
+}
+
+.analyze-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.button-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.button-icon {
+    font-size: 1.2rem;
+}
+
+/* Error Container */
+.error-container {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    margin: 1rem;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+}
+
+.error-icon {
+    font-size: 2rem;
+    animation: errorPulse 2s ease-in-out infinite;
+}
+
+@keyframes errorPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.error-content h4 {
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+}
+
+.error-content p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Results Section */
+.crop-results {
+    padding: 2rem 1rem;
+}
+
+.result-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    animation: resultSlideIn 0.5s ease-out;
+}
+
+@keyframes resultSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Result Header */
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.health-icon {
+    font-size: 4rem;
+    animation: healthPulse 2s ease-in-out infinite;
+}
+
+@keyframes healthPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.health-info {
+    flex: 1;
+}
+
+.health-status {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.health-severity {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Confidence Section */
+.confidence-section {
+    margin-bottom: 2rem;
+}
+
+.confidence-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.confidence-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.confidence-progress {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.8s ease;
+}
+
+.confidence-value {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Recommendations */
+.recommendations h4 {
+    color: #333;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.recommendation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.recommendation-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.recommendation-item:hover {
+    background: rgba(76, 175, 80, 0.15);
+    transform: translateX(5px);
+}
+
+.rec-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.recommendation-item span:last-child {
+    color: #333;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Loading State */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    color: white;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1.5rem;
+}
+
+.loading-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.loading-subtext {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: white;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Raw Result */
+.raw-result {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    margin: 1rem;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.raw-result h4 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.raw-result pre {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .crop-header-section {
+        padding: 2rem 1rem 1.5rem;
+    }
+    
+    .crop-header-section h1 {
+        font-size: 2rem;
+    }
+    
+    .crop-upload-section {
+        margin: 0 0.5rem;
+        padding: 1.5rem;
+        transform: translateY(-10px);
+    }
+    
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+    
+    .upload-area.has-image {
+        padding: 0.75rem;
+    }
+    
+    .upload-icon {
+        font-size: 3rem;
+    }
+    
+    .upload-content h3 {
+        font-size: 1.25rem;
+    }
+    
+    .preview-image {
+        max-height: 250px;
+    }
+    
+    .analyze-button {
+        padding: 0.875rem 1.75rem;
+        font-size: 1rem;
+    }
+    
+    .result-card {
+        padding: 1.5rem;
+    }
+    
+    .result-header {
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .health-icon {
+        font-size: 3rem;
+    }
+    
+    .health-status {
+        font-size: 1.5rem;
+    }
+    
+    .recommendation-item {
+        padding: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .crop-header-section {
+        padding: 1.5rem 0.5rem 1rem;
+    }
+    
+    .crop-header-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .header-icon {
+        font-size: 3rem;
+    }
+    
+    .crop-upload-section {
+        margin: 0 0.25rem;
+        padding: 1rem;
+        border-radius: 15px;
+    }
+    
+    .upload-area {
+        padding: 1.5rem 0.75rem;
+        border-radius: 15px;
+    }
+    
+    .upload-area.has-image {
+        padding: 0.5rem;
+    }
+    
+    .upload-icon {
+        font-size: 2.5rem;
+    }
+    
+    .upload-content h3 {
+        font-size: 1.1rem;
+    }
+    
+    .upload-content p {
+        font-size: 0.9rem;
+    }
+    
+    .upload-hint span {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.6rem;
+    }
+    
+    .preview-image {
+        max-height: 200px;
+        border-radius: 12px;
+    }
+    
+    .change-image-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .analyze-button {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+        gap: 0.5rem;
+    }
+    
+    .result-card {
+        padding: 1rem;
+        border-radius: 15px;
+    }
+    
+    .result-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .health-icon {
+        font-size: 2.5rem;
+    }
+    
+    .health-status {
+        font-size: 1.25rem;
+    }
+    
+    .confidence-label {
+        font-size: 1rem;
+    }
+    
+    .confidence-value {
+        font-size: 1.1rem;
+    }
+    
+    .recommendations h4 {
+        font-size: 1.1rem;
+    }
+    
+    .recommendation-item {
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+    
+    .rec-icon {
+        font-size: 1.25rem;
+    }
+    
+    .recommendation-item span:last-child {
+        font-size: 0.9rem;
+    }
+    
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+    
+    .empty-icon {
+        font-size: 3rem;
+    }
+    
+    .empty-state h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .crop-container {
+        background: linear-gradient(135deg, #2d5a2d 0%, #1e3a1e 100%);
+    }
+    
+    .crop-upload-section,
+    .result-card,
+    .raw-result {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+    
+    .upload-area {
+        background: rgba(76, 175, 80, 0.1);
+        border-color: rgba(76, 175, 80, 0.3);
+    }
+    
+    .upload-content h3,
+    .confidence-label,
+    .recommendations h4,
+    .health-status,
+    .confidence-value {
+        color: white;
+    }
+    
+    .upload-content p,
+    .health-severity {
+        color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .upload-hint span {
+        background: rgba(76, 175, 80, 0.2);
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .recommendation-item {
+        background: rgba(76, 175, 80, 0.15);
+    }
+    
+    .recommendation-item span:last-child {
+        color: white;
+    }
+    
+    .raw-result pre {
+        background: rgba(0, 0, 0, 0.3);
+        color: white;
+    }
+} 
